@@ -8,6 +8,7 @@ Run your work: python drill.py
 Test your work: the autograder runs automatically when you open a PR.
 """
 
+import re
 import spacy
 
 nlp = spacy.load("en_core_web_sm")
@@ -28,9 +29,8 @@ def preprocess_text(text, stop_words):
         List of cleaned, lowercase token strings with punctuation
         and stop words removed.
     """
-    # TODO: Lowercase the text, tokenize with spaCy, filter out
-    #       punctuation tokens and stop words
-    pass
+    text = re.sub(r"[^\w\s]", "", text.lower())
+    return [t for t in text.split() if t not in stop_words]
 
 
 def extract_linguistic_annotations(text):
@@ -43,8 +43,7 @@ def extract_linguistic_annotations(text):
         List of (token_text, pos_tag, dep_label) tuples — one per
         token. Use spaCy's .text, .pos_, and .dep_ attributes.
     """
-    # TODO: Process text with spaCy and build annotation tuples
-    pass
+    return [(tok.text, tok.pos_, tok.dep_) for tok in nlp(text)]
 
 
 def extract_entities(text):
@@ -58,8 +57,7 @@ def extract_entities(text):
         appearance order. Use doc.ents and each entity's .text
         and .label_ attributes.
     """
-    # TODO: Process text with spaCy and extract entity tuples
-    pass
+    return [(ent.text, ent.label_) for ent in nlp(text).ents]
 
 
 if __name__ == "__main__":
